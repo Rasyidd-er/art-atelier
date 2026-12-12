@@ -73,7 +73,7 @@ export const MEASUREMENT_FIELDS = [
 ];
 
 export const ATELIER_INFO = {
-  name: 'ART | ATELIER',
+  name: 'ART-ELIER',
   tagline: 'Rumah Jahit Assyifa',
   address: 'Damuli kebun, Labuhanbatu Utara, Sumatera Utara',
   phone: '0822-7430-3119',
