@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-linen: #F8F6F2;
+  --color-paper: #FFFFFF;
+  --color-silk: #F1EDE6;
+  --color-thread: #DDD6CA;
+  --color-thread-strong: #7D756A;
+
+  --color-ink: #1F2421;
+  --color-ink-muted: #4F5652;
+  --color-ink-soft: #565D59;
+
+  --color-emerald-brand: #17594A;
+  --color-emerald-hover: #114539;
+  --color-emerald-soft: #E6F2EE;
+  --color-emerald-deep: #12483B;
+
+  --color-terracotta: #B54A28;
+  --color-terracotta-hover: #963B1E;
+  --color-terracotta-soft: #FDF0EB;
+  --color-terracotta-deep: #9A3B1E;
+
+  --color-ochre-soft: #FEF4E5;
+  --color-ochre-deep: #874805;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-linen);
+    scroll-behavior: smooth;
+  }
+
+  /* Restore pointer affordance across interactive controls after Tailwind preflight */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-emerald-brand);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: var(--color-emerald-brand);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Signature atelier basting-stitch divider used on headers and receipts */
+.stitch-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-thread-strong) 0,
+    var(--color-thread-strong) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 1px;
+  opacity: 0.45;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print layout: isolate only the digital receipt for clean A4/A5 printing */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible !important;
+  }
+
+  #printable-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
