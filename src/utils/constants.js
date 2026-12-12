@@ -76,7 +76,7 @@ export const ATELIER_INFO = {
   name: 'ART-ELIER',
   tagline: 'Rumah Jahit Assyifa',
   address: 'Damuli kebun, Labuhanbatu Utara, Sumatera Utara',
-  phone: '0822-7430-3119',
+  phone: '0822-7430-3119 - Mamak Syifa',
 };
 
 export function getNextStatus(currentStatus) {
