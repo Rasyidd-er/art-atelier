@@ -73,10 +73,10 @@ export const MEASUREMENT_FIELDS = [
 ];
 
 export const ATELIER_INFO = {
-  name: 'ART',
-  tagline: 'Rumah Jahit & Atelier Busana',
-  address: 'Jl. Kemang Raya No. 28, Jakarta Selatan',
-  phone: '0812-8800-4411',
+  name: 'ART | ATELIER',
+  tagline: 'Rumah Jahit Assyifa',
+  address: 'Damuli kebun, Labuhanbatu Utara, Sumatera Utara',
+  phone: '0822-7430-3119',
 };
 
 export function getNextStatus(currentStatus) {
