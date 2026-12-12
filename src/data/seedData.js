@@ -6,7 +6,7 @@ export function createSeedData() {
       id: 'cust-01',
       name: 'Nadia Kusuma',
       phone: '081294510283',
-      address: 'Jl. Cipete Selatan No. 14, Jakarta Selatan',
+      address: 'Kampung Lalang, Labuhanbatu Utara, Sumatera Utara',
       measurements: {
         ld: '90',
         lp: '72',
@@ -23,7 +23,7 @@ export function createSeedData() {
       id: 'cust-02',
       name: 'Bramantyo Wibowo',
       phone: '081387201944',
-      address: 'Komplek Bintaro Jaya Sektor 7, Tangerang Selatan',
+      address: 'Kampung pisang, Labuhanbatu Utara, Sumatera Utara',
       measurements: {
         ld: '104',
         lp: '92',
@@ -40,7 +40,7 @@ export function createSeedData() {
       id: 'cust-03',
       name: 'Siti Rahmawati',
       phone: '085611928374',
-      address: 'Jl. Tebet Barat Dalam IV No. 9, Jakarta Selatan',
+      address: 'Knpi, Labuhanbatu Utara, Sumatera Utara',
       measurements: {
         ld: '98',
         lp: '84',
@@ -57,7 +57,7 @@ export function createSeedData() {
       id: 'cust-04',
       name: 'Rendra Pratama',
       phone: '081182930475',
-      address: 'Apartemen Pakubuwono Terrace Tower B, Jakarta Selatan',
+      address: 'Simpang pasar empat, Labuhanbatu Utara, Sumatera Utara',
       measurements: {
         ld: '100',
         lp: '86',
@@ -74,7 +74,7 @@ export function createSeedData() {
       id: 'cust-05',
       name: 'Dewi Anggraini',
       phone: '081908445210',
-      address: 'Jl. Panglima Polim V No. 3, Jakarta Selatan',
+      address: 'Pondok pasar 4, Labuhanbatu Utara, Sumatera Utara',
       measurements: {
         ld: '88',
         lp: '70',
