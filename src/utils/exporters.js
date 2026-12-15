@@ -20,20 +20,22 @@ function escapeCsvCell(value) {
   return str;
 }
 
-export function exportBackupJSON({ customers, orders }) {
+export function exportBackupJSON({ customers, orders, showcaseItems = [] }) {
   const payload = {
-    app: 'ART Atelier',
-    version: 1,
+    app: 'ART-ELIER (Rumah Jahit Assyifa)',
+    version: 2,
     exportedAt: new Date().toISOString(),
     summary: {
       totalCustomers: customers.length,
       totalOrders: orders.length,
+      totalShowcaseItems: showcaseItems.length,
     },
     customers,
     orders,
+    showcaseItems,
   };
 
-  const filename = `art-atelier-backup-${toISODate()}.json`;
+  const filename = `art-elier-backup-${toISODate()}.json`;
   triggerDownload(
     JSON.stringify(payload, null, 2),
     filename,
@@ -46,6 +48,7 @@ export function exportOrdersCSV(orders, customers) {
   const customerMap = new Map(customers.map((c) => [c.id, c]));
   const headers = [
     'No. Nota',
+    'Sumber',
     'Nama Pelanggan',
     'No. WhatsApp',
     'Jenis Pakaian',
@@ -68,6 +71,7 @@ export function exportOrdersCSV(orders, customers) {
 
     return [
       order.receiptNo,
+      order.source === 'pelanggan' ? 'Pelanggan (Web)' : 'Admin',
       customer?.name || 'Pelanggan dihapus',
       customer?.phone || '-',
       order.garmentType,
@@ -86,7 +90,7 @@ export function exportOrdersCSV(orders, customers) {
 
   // Prefix UTF-8 BOM so Microsoft Excel opens Indonesian characters cleanly.
   const csvContent = `\uFEFF${[headers.map(escapeCsvCell).join(','), ...rows].join('\r\n')}`;
-  const filename = `art-daftar-pesanan-${toISODate()}.csv`;
+  const filename = `art-elier-daftar-pesanan-${toISODate()}.csv`;
   triggerDownload(csvContent, filename, 'text/csv;charset=utf-8');
   return filename;
 }

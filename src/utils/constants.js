@@ -1,3 +1,24 @@
+export const APP_ROLES = [
+  {
+    id: 'pelanggan',
+    label: 'Pelanggan',
+    shortLabel: 'Pelanggan',
+    description: 'Etalase karya & pesan langsung lewat WhatsApp tanpa login',
+  },
+  {
+    id: 'penjahit',
+    label: 'Penjahit',
+    shortLabel: 'Penjahit',
+    description: 'Kelola galeri hasil jahitan, desain busana & meja jahit',
+  },
+  {
+    id: 'admin',
+    label: 'Admin',
+    shortLabel: 'Admin',
+    description: 'Kelola pelanggan, pesanan, keuangan, nota & cadangan data',
+  },
+];
+
 export const ORDER_STATUSES = [
   'Diukur',
   'Dipotong',
@@ -20,7 +41,7 @@ export const STATUS_META = {
     nextLabel: 'Lanjut ke Dijahit',
     bg: 'bg-ochre-soft',
     text: 'text-ochre-deep',
-    border: 'border-[#C78A3B]',
+    border: 'border-[#C48F35]',
     dot: 'bg-[#A66510]',
   },
   Dijahit: {
@@ -42,8 +63,8 @@ export const STATUS_META = {
   Diambil: {
     label: 'Diambil',
     nextLabel: null,
-    bg: 'bg-[#EBEEEC]',
-    text: 'text-[#3F4843]',
+    bg: 'bg-[#EAECE9]',
+    text: 'text-[#3C4540]',
     border: 'border-[#8B948F]',
     dot: 'bg-[#565D59]',
   },
@@ -62,6 +83,16 @@ export const GARMENT_TYPES = [
   'Lainnya',
 ];
 
+export const SHOWCASE_CATEGORIES = [
+  'Semua',
+  'Kebaya',
+  'Kemeja',
+  'Gamis',
+  'Blazer',
+  'Jas',
+  'Lainnya',
+];
+
 export const MEASUREMENT_FIELDS = [
   { key: 'ld', code: 'LD', label: 'Lingkar Dada', unit: 'cm', placeholder: '96' },
   { key: 'lp', code: 'LP', label: 'Lingkar Pinggang', unit: 'cm', placeholder: '80' },
@@ -77,7 +108,16 @@ export const ATELIER_INFO = {
   tagline: 'Rumah Jahit Assyifa',
   address: 'Damuli kebun, Labuhanbatu Utara, Sumatera Utara',
   phone: '0822-7430-3119 - Mamak Syifa',
+  whatsappNumber: '082274303119',
 };
+
+export const SHOWCASE_IMAGE_PRESETS = [
+  { label: 'Kebaya Brokat Klasik', path: '/showcase/kebaya-brokat.jpg' },
+  { label: 'Kemeja Batik Parang (Pola)', path: '/showcase/kemeja-batik.svg' },
+  { label: 'Gamis Sutra Sage', path: '/showcase/gamis-sutra.jpg' },
+  { label: 'Blazer Semi-Wool Oatmeal', path: '/showcase/blazer-wool.jpg' },
+  { label: 'Setelan Jas Formal (Pola)', path: '/showcase/jas-klasik.svg' },
+];
 
 export function getNextStatus(currentStatus) {
   const index = ORDER_STATUSES.indexOf(currentStatus);

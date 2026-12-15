@@ -1,12 +1,97 @@
 import { offsetISODate } from '../utils/formatters';
 
+export function createSeedShowcase() {
+  return [
+    {
+      id: 'work-01',
+      title: 'Kebaya Brokat Champagne Klasik',
+      category: 'Kebaya',
+      garmentType: 'Kebaya',
+      imageUrl: '/showcase/kebaya-brokat.jpg',
+      fabric: 'Brokat Prancis & Furing Satin Silk',
+      estimatedDays: 10,
+      startingPrice: 550000,
+      tailorNotes:
+        'Kancing bungkus tangan di belakang, kampuh dibungkus rapi (French seam), dan taburan mutiara halus di garis kerah.',
+      tailorName: 'Mamak Syifa',
+      featured: true,
+      published: true,
+      createdAt: offsetISODate(-22),
+    },
+    {
+      id: 'work-02',
+      title: 'Kemeja Batik Parang Potongan Rapi',
+      category: 'Kemeja',
+      garmentType: 'Kemeja',
+      imageUrl: '/showcase/kemeja-batik.svg',
+      fabric: 'Batik Tulis Katun Primisima & Furing Hero',
+      estimatedDays: 5,
+      startingPrice: 280000,
+      tailorNotes:
+        'Motif parang disambung simetris (sanggit) tepat di placket kancing dan saku dada, dilengkapi kerah lapis viselin halus.',
+      tailorName: 'Mamak Syifa',
+      featured: true,
+      published: true,
+      createdAt: offsetISODate(-18),
+    },
+    {
+      id: 'work-03',
+      title: 'Gamis Sutra Sage Lipit Manset',
+      category: 'Gamis',
+      garmentType: 'Gamis',
+      imageUrl: '/showcase/gamis-sutra.jpg',
+      fabric: 'Armani Silk Matte & Resleting Jepang',
+      estimatedDays: 6,
+      startingPrice: 360000,
+      tailorNotes:
+        'Potongan A-line jatuh lembut tanpa menerawang, saku samping kanan-kiri tersembunyi, dan lipit opnaisel halus pada pergelangan.',
+      tailorName: 'Mamak Syifa',
+      featured: false,
+      published: true,
+      createdAt: offsetISODate(-14),
+    },
+    {
+      id: 'work-04',
+      title: 'Blazer Semi-Wool Oatmeal Kancing Tanduk',
+      category: 'Blazer',
+      garmentType: 'Blazer',
+      imageUrl: '/showcase/blazer-wool.jpg',
+      fabric: 'Semi-Wool Italia & Furing Dormeuil',
+      estimatedDays: 9,
+      startingPrice: 520000,
+      tailorNotes:
+        'Lapel dipress uap berlapis, jahitan tusuk hias (pick-stitch) di tepi kerah, dan saku paspoal ganda agar siluet bahu tegap.',
+      tailorName: 'Mamak Syifa',
+      featured: true,
+      published: true,
+      createdAt: offsetISODate(-9),
+    },
+    {
+      id: 'work-05',
+      title: 'Setelan Jas Formal Navy Charcoal',
+      category: 'Jas',
+      garmentType: 'Jas',
+      imageUrl: '/showcase/jas-klasik.svg',
+      fabric: 'Wool Blend 120s & Kanvas Dada Ringan',
+      estimatedDays: 14,
+      startingPrice: 1250000,
+      tailorNotes:
+        'Konstruksi dada berkanvas agar jatuh rapi mengikuti postur, belahan punggung ganda, dan padanan celana bahan potongan klasik.',
+      tailorName: 'Mamak Syifa',
+      featured: false,
+      published: true,
+      createdAt: offsetISODate(-5),
+    },
+  ];
+}
+
 export function createSeedData() {
   const customers = [
     {
       id: 'cust-01',
       name: 'Nadia Kusuma',
       phone: '081294510283',
-      address: 'Kampung Lalang, Labuhanbatu Utara, Sumatera Utara',
+      address: 'Jl. Jenderal Sudirman No. 14, Aek Kanopan',
       measurements: {
         ld: '90',
         lp: '72',
@@ -23,7 +108,7 @@ export function createSeedData() {
       id: 'cust-02',
       name: 'Bramantyo Wibowo',
       phone: '081387201944',
-      address: 'Kampung pisang, Labuhanbatu Utara, Sumatera Utara',
+      address: 'Damuli Pekan, Kualuh Selatan, Labuhanbatu Utara',
       measurements: {
         ld: '104',
         lp: '92',
@@ -40,7 +125,7 @@ export function createSeedData() {
       id: 'cust-03',
       name: 'Siti Rahmawati',
       phone: '085611928374',
-      address: 'Knpi, Labuhanbatu Utara, Sumatera Utara',
+      address: 'Damuli Kebun Blok B No. 9, Labuhanbatu Utara',
       measurements: {
         ld: '98',
         lp: '84',
@@ -57,7 +142,7 @@ export function createSeedData() {
       id: 'cust-04',
       name: 'Rendra Pratama',
       phone: '081182930475',
-      address: 'Simpang pasar empat, Labuhanbatu Utara, Sumatera Utara',
+      address: 'Jl. Lintas Sumatera, Gunting Saga, Labuhanbatu Utara',
       measurements: {
         ld: '100',
         lp: '86',
@@ -74,7 +159,7 @@ export function createSeedData() {
       id: 'cust-05',
       name: 'Dewi Anggraini',
       phone: '081908445210',
-      address: 'Pondok pasar 4, Labuhanbatu Utara, Sumatera Utara',
+      address: 'Jl. Wonosari No. 3, Aek Kanopan',
       measurements: {
         ld: '88',
         lp: '70',
@@ -101,6 +186,8 @@ export function createSeedData() {
       status: 'Dijahit',
       totalPrice: 680000,
       depositAmount: 350000,
+      source: 'admin',
+      showcaseId: 'work-01',
     },
     {
       id: 'ord-02',
@@ -113,6 +200,8 @@ export function createSeedData() {
       status: 'Dijahit',
       totalPrice: 420000,
       depositAmount: 200000,
+      source: 'admin',
+      showcaseId: 'work-02',
     },
     {
       id: 'ord-03',
@@ -125,6 +214,8 @@ export function createSeedData() {
       status: 'Dipotong',
       totalPrice: 540000,
       depositAmount: 250000,
+      source: 'pelanggan',
+      showcaseId: 'work-03',
     },
     {
       id: 'ord-04',
@@ -137,6 +228,8 @@ export function createSeedData() {
       status: 'Selesai',
       totalPrice: 580000,
       depositAmount: 580000,
+      source: 'admin',
+      showcaseId: 'work-04',
     },
     {
       id: 'ord-05',
@@ -149,6 +242,8 @@ export function createSeedData() {
       status: 'Diukur',
       totalPrice: 1450000,
       depositAmount: 500000,
+      source: 'pelanggan',
+      showcaseId: 'work-05',
     },
     {
       id: 'ord-06',
@@ -161,8 +256,14 @@ export function createSeedData() {
       status: 'Diambil',
       totalPrice: 290000,
       depositAmount: 290000,
+      source: 'admin',
+      showcaseId: null,
     },
   ];
 
-  return { customers, orders };
+  return {
+    customers,
+    orders,
+    showcaseItems: createSeedShowcase(),
+  };
 }

@@ -1,7 +1,9 @@
-import { createSeedData } from '../data/seedData';
+import { createSeedData, createSeedShowcase } from '../data/seedData';
+import { ATELIER_INFO } from '../utils/constants';
 import { toISODate } from '../utils/formatters';
 
 const STORAGE_KEY = 'art_atelier_db_v1';
+const PREFS_KEY = 'art_atelier_prefs_v1';
 
 function generateId(prefix) {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -32,11 +34,39 @@ function readRawStore() {
   if (!parsed || !Array.isArray(parsed.customers) || !Array.isArray(parsed.orders)) {
     throw new Error('Struktur data lokal tidak valid.');
   }
+  // Migrate older v1 snapshots cleanly by seeding showcase items if missing.
+  if (!Array.isArray(parsed.showcaseItems)) {
+    const migrated = {
+      ...parsed,
+      showcaseItems: createSeedShowcase(),
+    };
+    writeRawStore(migrated);
+    return migrated;
+  }
   return parsed;
 }
 
 function writeRawStore(data) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+export function loadUserPrefs() {
+  try {
+    const raw = window.localStorage.getItem(PREFS_KEY);
+    if (!raw) return { reducedMotion: false };
+    const parsed = JSON.parse(raw);
+    return { reducedMotion: Boolean(parsed?.reducedMotion) };
+  } catch {
+    return { reducedMotion: false };
+  }
+}
+
+export function saveUserPrefs(prefs) {
+  try {
+    window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  } catch {
+    // Non-fatal preference write failure.
+  }
 }
 
 // Repository contract over localStorage; swap methods here when migrating to REST or Supabase.
@@ -67,7 +97,7 @@ export const atelierStorage = {
       id: generateId('cust'),
       name: payload.name.trim(),
       phone: payload.phone.trim(),
-      address: payload.address.trim(),
+      address: (payload.address || '').trim(),
       measurements: {
         ld: String(payload.measurements?.ld ?? '').trim(),
         lp: String(payload.measurements?.lp ?? '').trim(),
@@ -94,12 +124,32 @@ export const atelierStorage = {
       receiptNo: generateReceiptNo(existingOrders),
       customerId: payload.customerId,
       garmentType: payload.garmentType,
-      notes: payload.notes.trim(),
+      notes: (payload.notes || '').trim(),
       entryDate: payload.entryDate || toISODate(),
       deadlineDate: payload.deadlineDate,
       status: payload.status || 'Diukur',
       totalPrice,
       depositAmount,
+      source: payload.source || 'admin',
+      showcaseId: payload.showcaseId || null,
+    };
+  },
+
+  createShowcaseRecord(payload) {
+    return {
+      id: generateId('work'),
+      title: payload.title.trim(),
+      category: payload.category || payload.garmentType || 'Lainnya',
+      garmentType: payload.garmentType || payload.category || 'Lainnya',
+      imageUrl: payload.imageUrl || '/showcase/kebaya-brokat.jpg',
+      fabric: (payload.fabric || '').trim(),
+      estimatedDays: Math.max(1, Number(payload.estimatedDays) || 7),
+      startingPrice: Math.max(0, Number(payload.startingPrice) || 0),
+      tailorNotes: (payload.tailorNotes || '').trim(),
+      tailorName: (payload.tailorName || ATELIER_INFO.tagline).trim(),
+      featured: Boolean(payload.featured),
+      published: payload.published !== false,
+      createdAt: toISODate(),
     };
   },
 };

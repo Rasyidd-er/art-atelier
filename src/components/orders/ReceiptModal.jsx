@@ -57,8 +57,9 @@ export function ReceiptModal({ open, onClose, order, customer }) {
     >
       <div
         id="printable-receipt"
-        className="rounded-xl border border-thread bg-paper p-5 text-ink sm:p-7"
+        className="vintage-frame overflow-hidden rounded-xl bg-paper p-5 text-ink sm:p-7"
       >
+        <div className="tape-rule -mx-5 -mt-5 mb-5 sm:-mx-7 sm:-mt-7" aria-hidden="true" />
         {/* Receipt Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

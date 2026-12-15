@@ -1,41 +1,36 @@
-# ART | Aplikasi Manajemen Pesanan & Ukuran Rumah Jahit
+# ART-ELIER | Rumah Jahit Assyifa
 
-Aplikasi web manajemen pesanan jahit, buku ukuran badan pelanggan, dan nota digital siap cetak untuk usaha jahit **ART**. Dibangun menggunakan React (Vite), Tailwind CSS, dan Lucide React dengan arsitektur penyimpanan modular yang siap ditingkatkan ke REST API atau Supabase.
+Aplikasi web rumah jahit bergaya vintage atelier yang ramah pengguna dengan tiga level akses (**Pelanggan**, **Penjahit**, dan **Admin**), dibangun menggunakan React (Vite), Tailwind CSS, Framer Motion, dan Lucide React.
 
-## Fitur Utama
+## 3 Level Akses
 
-- **Dashboard Ringkasan**: Total Pemasukan (DP + Lunas), Sisa Tagihan (Piutang), Pesanan Aktif, Pesanan Siap Diambil, daftar Deadline Terdekat & Terlambat, serta progres alur pengerjaan 5 tahap.
-- **Manajemen Pesanan (CRUD + Workflow)**: Pencatatan, penyuntingan, penghapusan, pencarian, filter status (`Diukur`, `Dipotong`, `Dijahit`, `Selesai`, `Diambil`) dan status pembayaran, pratinjau otomatis ukuran badan pelanggan saat memilih pelanggan, kalkulasi sisa pembayaran otomatis, tombol cepat **Lanjut Tahap** dan **Lunasi Pembayaran**.
-- **Database Pelanggan & Ukuran Badan**: Data kontak pelanggan, 7 ukuran standar jahit Indonesia dalam sentimeter (LD, LP, LPg, LB, PL, PB, PC), catatan khusus postur/potongan, dan riwayat pesanan per pelanggan.
-- **Nota Digital & Integrasi WhatsApp**: Modal nota rapi dengan aturan `@media print` untuk cetak bersih serta tombol **Kirim WA** (`https://wa.me/...`) berisi ringkasan nota, status terkini, dan sisa pembayaran.
-- **Manajemen Data**: Ekspor cadangan penuh ke JSON dan ekspor daftar pesanan ke CSV (UTF-8 BOM, siap dibuka di Excel).
+1. **Pelanggan (Tanpa Login, Konfirmasi via WhatsApp)**
+   - Menjelajahi **Galeri Hasil Jahitan & Desain** dengan animasi *shared element* saat membuka detail karya.
+   - Mengisi **Formulir Pesan Jahitan Tanpa Login** (bisa memilih referensi karya penjahit, ukur di tempat atau isi ukuran sendiri), lalu langsung mendapat nomor nota dan tombol konfirmasi otomatis ke WhatsApp **Rumah Jahit Assyifa**.
+   - **Lacak Pesanan Tanpa Login** menggunakan nomor nota atau nomor WhatsApp.
+2. **Penjahit (Studio Karya & Meja Jahit)**
+   - Mengelola **Galeri Karya & Desain** (tambah, edit, unggah foto atau pilih visual studio, tampilkan/sembunyikan di etalase pelanggan, hapus).
+   - **Meja Kerja & Ukuran** untuk melihat antrean jahitan aktif beserta 7 ukuran badan pelanggan (LD, LP, LPg, LB, PL, PB, PC) dan tombol cepat **Lanjut Tahap**.
+3. **Admin (Pengelola Utama)**
+   - **Dashboard Ringkasan** dengan *rolling numbers* untuk Total Pemasukan, Sisa Tagihan (Piutang), Pesanan Aktif, dan Siap Diambil, serta daftar Deadline Terdekat & Terlambat.
+   - **Manajemen Pesanan** (CRUD, filter status & pembayaran, penanda pesanan web dari pelanggan, tombol cepat Lanjut Tahap & Lunasi, Nota Digital siap cetak, dan Kirim WA).
+   - **Database Pelanggan & Ukuran** lengkap dengan riwayat pesanan per pelanggan.
+   - **Manajemen Data**: Ekspor backup JSON, ekspor daftar pesanan CSV, dan reset data contoh.
+
+## Interaksi & Animasi (Framer Motion)
+
+- **Shared Element (`layoutId`)**: Transisi halus kartu galeri karya ke modal detail, tab role switcher, dan filter kategori/status.
+- **Spring Physics**: Kurva pegas responsif pada modal, tab, dan tombol aksi.
+- **Morph**: Formulir pemesanan pelanggan berubah menjadi tiket konfirmasi WhatsApp, serta tombol Lunasi berubah menjadi stempel Lunas.
+- **Stagger**: Kemunculan bertahap pada kartu galeri, pesanan, dan 7 kartu ukuran badan.
+- **Layout Animation**: Penataan ulang mulus saat memfilter galeri atau daftar pesanan.
+- **Rolling Numbers**: Animasi angka berjalan pada KPI pemasukan, piutang, dan jumlah pesanan/karya.
+- **Exit Animation**: Transisi keluar mulus saat menutup modal/drawer, menghapus item, atau berpindah peran.
+- **Reduced Motion**: Mendukung `prefers-reduced-motion` otomatis dan dilengkapi sakelar **Gerakan: Penuh / Minimal** langsung di header.
 
 ## Menjalankan Secara Lokal
 
 ```bash
 npm install
 npm run dev
-```
-
-Build produksi:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Struktur Direktori
-
-```text
-src/
-├── components/
-│   ├── common/      # Modal, ConfirmDialog, StatusBadge, StateFeedback
-│   ├── customers/   # CustomerFormModal
-│   ├── layout/      # AppShell, ToastStack
-│   └── orders/      # OrderFormModal, ReceiptModal
-├── context/         # AtelierContext (state global & notifikasi toast)
-├── data/            # seedData.js (data contoh awal)
-├── pages/           # DashboardPage, OrdersPage, CustomersPage
-├── services/        # atelierStorage.js (repository lokal modular)
-└── utils/           # constants.js, formatters.js, exporters.js
 ```

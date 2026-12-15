@@ -5,28 +5,29 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-linen: #F8F6F2;
-  --color-paper: #FFFFFF;
-  --color-silk: #F1EDE6;
-  --color-thread: #DDD6CA;
-  --color-thread-strong: #7D756A;
+  /* Vintage Heritage Atelier Palette (WCAG AA verified) */
+  --color-linen: #F6F1E7;
+  --color-paper: #FFFDF8;
+  --color-silk: #EDE5D6;
+  --color-thread: #D5C8B2;
+  --color-thread-strong: #766958;
 
-  --color-ink: #1F2421;
-  --color-ink-muted: #4F5652;
-  --color-ink-soft: #565D59;
+  --color-ink: #231C16;
+  --color-ink-muted: #54493E;
+  --color-ink-soft: #52463A;
 
-  --color-emerald-brand: #17594A;
-  --color-emerald-hover: #114539;
-  --color-emerald-soft: #E6F2EE;
-  --color-emerald-deep: #12483B;
+  --color-emerald-brand: #1B4D3E;
+  --color-emerald-hover: #133A2E;
+  --color-emerald-soft: #E5F0EC;
+  --color-emerald-deep: #143F32;
 
-  --color-terracotta: #B54A28;
-  --color-terracotta-hover: #963B1E;
-  --color-terracotta-soft: #FDF0EB;
-  --color-terracotta-deep: #9A3B1E;
+  --color-terracotta: #A84222;
+  --color-terracotta-hover: #8C351A;
+  --color-terracotta-soft: #FBECE6;
+  --color-terracotta-deep: #8D3216;
 
-  --color-ochre-soft: #FEF4E5;
-  --color-ochre-deep: #874805;
+  --color-ochre-soft: #FDF2DC;
+  --color-ochre-deep: #784506;
 }
 
 @layer base {
@@ -87,7 +88,7 @@
   top: 12px;
 }
 
-/* Signature atelier basting-stitch divider used on headers and receipts */
+/* Signature vintage basting-stitch divider used on headers, cards, and receipts */
 .stitch-rule {
   background-image: repeating-linear-gradient(
     to right,
@@ -97,7 +98,42 @@
     transparent 12px
   );
   height: 1px;
-  opacity: 0.45;
+  opacity: 0.5;
+}
+
+/* Tailor measuring tape hairline motif for vintage atelier headers */
+.tape-rule {
+  height: 7px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(118, 105, 88, 0.55) 0,
+      rgba(118, 105, 88, 0.55) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(118, 105, 88, 0.3) 0,
+      rgba(118, 105, 88, 0.3) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  background-size: 100% 7px, 100% 4px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+}
+
+/* Vintage double-lined tailoring card border */
+.vintage-frame {
+  border: 1px solid var(--color-thread);
+  box-shadow: inset 0 0 0 3px var(--color-paper), inset 0 0 0 4px rgba(213, 200, 178, 0.55);
+}
+
+/* Vintage atelier rubber-stamp tag for paid / curated markers */
+.vintage-stamp {
+  border: 1.5px double currentColor;
+  letter-spacing: 0.04em;
 }
 
 .tabular-nums {

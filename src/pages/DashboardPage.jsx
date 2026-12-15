@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowRight,
@@ -13,7 +14,12 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useAtelier } from '../context/AtelierContext';
-import { ORDER_STATUSES, STATUS_META, getNextStatus } from '../utils/constants';
+import {
+  ATELIER_INFO,
+  ORDER_STATUSES,
+  STATUS_META,
+  getNextStatus,
+} from '../utils/constants';
 import {
   buildOrderWhatsAppUrl,
   calculatePayment,
@@ -24,11 +30,19 @@ import {
   toISODate,
 } from '../utils/formatters';
 import {
+  SPRING_GENTLE,
+  SPRING_SNAPPY,
+  STAGGER_CONTAINER,
+  STAGGER_ITEM,
+} from '../utils/motion';
+import {
   DeadlineBadge,
+  OrderSourceBadge,
   PaymentStatusBadge,
   WorkflowStatusBadge,
 } from '../components/common/StatusBadge';
 import { EmptyState } from '../components/common/StateFeedback';
+import { RollingNumber } from '../components/common/RollingNumber';
 
 export function DashboardPage({
   onNavigateOrders,
@@ -107,14 +121,15 @@ export function DashboardPage({
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold text-ink-soft">
-            {formatDateLong(toISODate())}
+          <p className="font-mono text-xs font-semibold text-terracotta-deep">
+            {formatDateLong(toISODate())} &middot; LEVEL ADMIN
           </p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Ringkasan Rumah Jahit ART
+            Ringkasan {ATELIER_INFO.tagline}
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Pantau tenggat pengerjaan, status jahitan, dan arus pembayaran harian.
+            Pantau tenggat pengerjaan, pesanan masuk dari web pelanggan, dan arus
+            pembayaran harian.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -137,24 +152,38 @@ export function DashboardPage({
         </div>
       </div>
 
-      {/* Asymmetric Ledger Summary Band (hierarchically differentiated, not 4 uniform cards) */}
-      <section aria-label="Statistik utama" className="grid grid-cols-1 gap-4 md:grid-cols-12">
-        <div className="rounded-xl bg-emerald-brand p-5 text-white md:col-span-6 lg:col-span-5">
+      {/* Asymmetric Vintage Ledger Band with Rolling Numbers */}
+      <motion.section
+        aria-label="Statistik utama"
+        variants={STAGGER_CONTAINER}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 gap-4 md:grid-cols-12"
+      >
+        <motion.div
+          variants={STAGGER_ITEM}
+          className="rounded-xl bg-emerald-brand p-5 text-white md:col-span-6 lg:col-span-5"
+        >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-emerald-soft">
               Total Pemasukan (DP + Lunas)
             </span>
             <Wallet className="h-4 w-4 text-emerald-soft" aria-hidden="true" />
           </div>
-          <p className="mt-3 font-display text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
-            {formatRupiah(stats.totalIncome)}
+          <p className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            <RollingNumber value={stats.totalIncome} format="currency" />
           </p>
           <p className="mt-2 text-xs text-emerald-soft">
-            Dihitung langsung dari {stats.totalOrders} pesanan yang tercatat di buku nota.
+            Dihitung langsung dari{' '}
+            <RollingNumber value={stats.totalOrders} className="font-mono font-semibold" />{' '}
+            pesanan yang tercatat di buku nota.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="rounded-xl border border-thread bg-paper p-5 md:col-span-6 lg:col-span-3">
+        <motion.div
+          variants={STAGGER_ITEM}
+          className="vintage-frame rounded-xl bg-paper p-5 md:col-span-6 lg:col-span-3"
+        >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-ink-muted">
               Sisa Tagihan (Piutang)
@@ -167,21 +196,31 @@ export function DashboardPage({
             />
           </div>
           <p
-            className={`mt-3 font-display text-2xl font-semibold tabular-nums sm:text-3xl ${
+            className={`mt-3 font-display text-2xl font-semibold sm:text-3xl ${
               stats.totalReceivable > 0 ? 'text-terracotta-deep' : 'text-ink'
             }`}
           >
-            {formatRupiah(stats.totalReceivable)}
+            <RollingNumber value={stats.totalReceivable} format="currency" />
           </p>
           <p className="mt-2 text-xs text-ink-muted">
-            {stats.unpaidCount > 0
-              ? `${stats.unpaidCount} pesanan belum lunas`
-              : 'Seluruh pesanan sudah lunas'}
+            {stats.unpaidCount > 0 ? (
+              <>
+                <RollingNumber value={stats.unpaidCount} className="font-mono font-semibold" />{' '}
+                pesanan belum lunas
+              </>
+            ) : (
+              'Seluruh pesanan sudah lunas'
+            )}
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-2 gap-4 md:col-span-12 lg:col-span-4">
-          <button
+        <motion.div
+          variants={STAGGER_ITEM}
+          className="grid grid-cols-2 gap-4 md:col-span-12 lg:col-span-4"
+        >
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            transition={SPRING_SNAPPY}
             type="button"
             onClick={() => onNavigateOrders('Semua')}
             className="flex flex-col justify-between rounded-xl border border-thread bg-paper p-5 text-left transition-colors hover:border-thread-strong hover:bg-silk/40"
@@ -193,19 +232,21 @@ export function DashboardPage({
               <Scissors className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <span className="font-display text-3xl font-semibold text-ink tabular-nums">
-                {stats.activeCount}
+              <span className="font-display text-3xl font-semibold text-ink">
+                <RollingNumber value={stats.activeCount} />
               </span>
               <span className="mt-1 block text-xs text-ink-soft">
                 Sedang berjalan
               </span>
             </div>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            transition={SPRING_SNAPPY}
             type="button"
             onClick={() => onNavigateOrders('Selesai')}
-            className="flex flex-col justify-between rounded-xl border border-[#5E9E8D] bg-emerald-soft/60 p-5 text-left transition-colors hover:bg-emerald-soft"
+            className="flex flex-col justify-between rounded-xl border border-[#5E9E8D] bg-emerald-soft/65 p-5 text-left transition-colors hover:bg-emerald-soft"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-emerald-deep">
@@ -214,23 +255,22 @@ export function DashboardPage({
               <CheckCircle2 className="h-4 w-4 text-emerald-brand" aria-hidden="true" />
             </div>
             <div className="mt-3">
-              <span className="font-display text-3xl font-semibold text-emerald-deep tabular-nums">
-                {stats.readyCount}
+              <span className="font-display text-3xl font-semibold text-emerald-deep">
+                <RollingNumber value={stats.readyCount} />
               </span>
               <span className="mt-1 block text-xs text-emerald-deep">
                 Siap hubungi WA
               </span>
             </div>
-          </button>
-        </div>
-      </section>
+          </motion.button>
+        </motion.div>
+      </motion.section>
 
-      {/* Main Operational Split: Urgent Deadlines (Focal) + Stage Progress */}
+      {/* Main Operational Split: Urgent Deadlines + Stage Progress */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Urgent / Upcoming Deadlines */}
         <section
           aria-labelledby="deadline-heading"
-          className="rounded-xl border border-thread bg-paper p-5 sm:p-6 lg:col-span-7"
+          className="vintage-frame rounded-xl bg-paper p-5 sm:p-6 lg:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -265,77 +305,90 @@ export function DashboardPage({
             />
           ) : (
             <ul className="divide-y divide-thread">
-              {urgentOrders.map(({ order, urgency }) => {
-                const customer = customerMap.get(order.customerId);
-                const payment = calculatePayment(
-                  order.totalPrice,
-                  order.depositAmount
-                );
-                const nextStatus = getNextStatus(order.status);
+              <AnimatePresence mode="popLayout">
+                {urgentOrders.map(({ order, urgency }) => {
+                  const customer = customerMap.get(order.customerId);
+                  const payment = calculatePayment(
+                    order.totalPrice,
+                    order.depositAmount
+                  );
+                  const nextStatus = getNextStatus(order.status);
 
-                return (
-                  <li key={order.id} className="py-4 first:pt-1 last:pb-1">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-semibold text-ink-soft">
-                            {order.receiptNo}
-                          </span>
-                          <DeadlineBadge urgency={urgency} />
-                          <WorkflowStatusBadge status={order.status} />
-                        </div>
-                        <p className="mt-1.5 text-base font-semibold text-ink">
-                          {customer?.name || 'Pelanggan dihapus'}{' '}
-                          <span className="font-normal text-ink-muted">
-                            ({order.garmentType})
-                          </span>
-                        </p>
-                        {order.notes && (
-                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">
-                            {order.notes}
+                  return (
+                    <motion.li
+                      key={order.id}
+                      layout
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, x: -24, height: 0 }}
+                      transition={SPRING_GENTLE}
+                      className="py-4 first:pt-1 last:pb-1"
+                    >
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-xs font-semibold text-ink-soft">
+                              {order.receiptNo}
+                            </span>
+                            <DeadlineBadge urgency={urgency} />
+                            <WorkflowStatusBadge status={order.status} />
+                            <OrderSourceBadge source={order.source} />
+                          </div>
+                          <p className="mt-1.5 text-base font-semibold text-ink">
+                            {customer?.name || 'Pelanggan dihapus'}{' '}
+                            <span className="font-normal text-ink-muted">
+                              ({order.garmentType})
+                            </span>
                           </p>
-                        )}
-                        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft">
-                          <span>
-                            Tenggat:{' '}
-                            <strong className="text-ink">
-                              {formatDateShort(order.deadlineDate)}
-                            </strong>
-                          </span>
-                          <span>
-                            Sisa:{' '}
-                            <strong className="font-mono text-ink tabular-nums">
-                              {formatRupiah(payment.remaining)}
-                            </strong>
-                          </span>
-                          <PaymentStatusBadge isPaid={payment.isPaid} />
+                          {order.notes && (
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                              {order.notes}
+                            </p>
+                          )}
+                          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-soft">
+                            <span>
+                              Tenggat:{' '}
+                              <strong className="text-ink">
+                                {formatDateShort(order.deadlineDate)}
+                              </strong>
+                            </span>
+                            <span>
+                              Sisa:{' '}
+                              <strong className="font-mono text-ink tabular-nums">
+                                {formatRupiah(payment.remaining)}
+                              </strong>
+                            </span>
+                            <PaymentStatusBadge isPaid={payment.isPaid} />
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
-                        {nextStatus && (
+                        <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                          {nextStatus && (
+                            <motion.button
+                              whileTap={{ scale: 0.96 }}
+                              transition={SPRING_SNAPPY}
+                              type="button"
+                              onClick={() => advanceOrderStatus(order.id)}
+                              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-brand px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-hover"
+                            >
+                              <span>Lanjut: {nextStatus}</span>
+                            </motion.button>
+                          )}
                           <button
                             type="button"
-                            onClick={() => advanceOrderStatus(order.id)}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-brand px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-hover"
+                            onClick={() => onOpenReceipt(order)}
+                            aria-label={`Lihat nota ${order.receiptNo}`}
+                            title="Lihat Nota"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-thread-strong bg-paper text-ink transition-colors hover:bg-silk"
                           >
-                            <span>Lanjut: {nextStatus}</span>
+                            <Receipt className="h-4 w-4" aria-hidden="true" />
                           </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => onOpenReceipt(order)}
-                          aria-label={`Lihat nota ${order.receiptNo}`}
-                          title="Lihat Nota"
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-thread-strong bg-paper text-ink transition-colors hover:bg-silk"
-                        >
-                          <Receipt className="h-4 w-4" aria-hidden="true" />
-                        </button>
+                        </div>
                       </div>
-                    </div>
-                  </li>
-                );
-              })}
+                    </motion.li>
+                  );
+                })}
+              </AnimatePresence>
             </ul>
           )}
         </section>
@@ -384,8 +437,11 @@ export function DashboardPage({
                       </span>
                     </div>
                     <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-silk">
-                      <div
-                        className={`h-full rounded-full transition-[width] duration-300 ${
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${pct}%` }}
+                        transition={SPRING_GENTLE}
+                        className={`h-full rounded-full ${
                           status === 'Selesai'
                             ? 'bg-emerald-brand'
                             : status === 'Dijahit'
@@ -394,7 +450,6 @@ export function DashboardPage({
                                 ? 'bg-[#B7791F]'
                                 : 'bg-ink-muted'
                         }`}
-                        style={{ width: `${pct}%` }}
                       />
                     </div>
                   </button>
@@ -405,7 +460,7 @@ export function DashboardPage({
 
           <section
             aria-labelledby="pickup-heading"
-            className="rounded-xl border border-thread bg-silk/65 p-5 sm:p-6"
+            className="rounded-xl border border-thread bg-silk/70 p-5 sm:p-6"
           >
             <div className="flex items-center justify-between gap-2">
               <h2
@@ -423,50 +478,57 @@ export function DashboardPage({
               </p>
             ) : (
               <ul className="mt-4 space-y-3">
-                {readyToPickupOrders.map((order) => {
-                  const customer = customerMap.get(order.customerId);
-                  const payment = calculatePayment(
-                    order.totalPrice,
-                    order.depositAmount
-                  );
+                <AnimatePresence mode="popLayout">
+                  {readyToPickupOrders.map((order) => {
+                    const customer = customerMap.get(order.customerId);
+                    const payment = calculatePayment(
+                      order.totalPrice,
+                      order.depositAmount
+                    );
 
-                  return (
-                    <li
-                      key={order.id}
-                      className="rounded-lg border border-thread bg-paper p-3.5"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-semibold text-ink">
-                            {customer?.name || 'Pelanggan dihapus'}
-                          </p>
-                          <p className="text-xs text-ink-muted">
-                            {order.garmentType} ({order.receiptNo})
-                          </p>
+                    return (
+                      <motion.li
+                        key={order.id}
+                        layout
+                        initial={{ opacity: 0, scale: 0.97 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        transition={SPRING_SNAPPY}
+                        className="rounded-lg border border-thread bg-paper p-3.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-semibold text-ink">
+                              {customer?.name || 'Pelanggan dihapus'}
+                            </p>
+                            <p className="text-xs text-ink-muted">
+                              {order.garmentType} ({order.receiptNo})
+                            </p>
+                          </div>
+                          <PaymentStatusBadge isPaid={payment.isPaid} />
                         </div>
-                        <PaymentStatusBadge isPaid={payment.isPaid} />
-                      </div>
-                      <div className="mt-3 flex flex-wrap items-center gap-2">
-                        <a
-                          href={buildOrderWhatsAppUrl(order, customer)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#5E9E8D] bg-emerald-soft px-3 text-xs font-semibold text-emerald-deep transition-colors hover:bg-[#D5EAE3]"
-                        >
-                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          <span>Kabari via WA</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => advanceOrderStatus(order.id)}
-                          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-brand px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-hover"
-                        >
-                          Tandai Diambil
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          <a
+                            href={buildOrderWhatsAppUrl(order, customer)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#5E9E8D] bg-emerald-soft px-3 text-xs font-semibold text-emerald-deep transition-colors hover:bg-[#D5E6DF]"
+                          >
+                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                            <span>Kabari via WA</span>
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => advanceOrderStatus(order.id)}
+                            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-brand px-3 text-xs font-semibold text-white transition-colors hover:bg-emerald-hover"
+                          >
+                            Tandai Diambil
+                          </button>
+                        </div>
+                      </motion.li>
+                    );
+                  })}
+                </AnimatePresence>
               </ul>
             )}
 

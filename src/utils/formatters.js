@@ -1,4 +1,4 @@
-import { ATELIER_INFO } from './constants';
+import { ATELIER_INFO, MEASUREMENT_FIELDS } from './constants';
 
 const rupiahFormatter = new Intl.NumberFormat('id-ID', {
   style: 'currency',
@@ -152,7 +152,7 @@ export function buildOrderWhatsAppUrl(order, customer) {
     paymentLine,
     '',
     statusNote,
-    'Terima kasih telah mempercayakan busana Anda kepada ART.',
+    `Terima kasih telah mempercayakan busana Anda kepada ${ATELIER_INFO.name}.`,
   ].join('\n');
 
   const base = waNumber ? `https://wa.me/${waNumber}` : 'https://wa.me/';
@@ -161,7 +161,48 @@ export function buildOrderWhatsAppUrl(order, customer) {
 
 export function buildCustomerWhatsAppUrl(customer) {
   const waNumber = normalizeWhatsAppNumber(customer?.phone || '');
-  const message = `Halo Kak ${customer?.name || 'Pelanggan'}, kami dari rumah jahit ${ATELIER_INFO.name}. Ada yang bisa kami bantu terkait pesanan jahitan Anda?`;
+  const message = `Halo Kak ${customer?.name || 'Pelanggan'}, kami dari ${ATELIER_INFO.tagline} (${ATELIER_INFO.name}). Ada yang bisa kami bantu terkait pesanan jahitan Anda?`;
   const base = waNumber ? `https://wa.me/${waNumber}` : 'https://wa.me/';
   return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+// Customer-to-Atelier WhatsApp confirmation message for no-login bookings.
+export function buildCustomerBookingWhatsAppUrl({
+  order,
+  customer,
+  showcaseTitle,
+  measureMode,
+}) {
+  const atelierWa = normalizeWhatsAppNumber(
+    ATELIER_INFO.whatsappNumber || ATELIER_INFO.phone
+  );
+
+  const filledMeasures = MEASUREMENT_FIELDS.filter(
+    (field) => customer?.measurements?.[field.key]
+  ).map((field) => `${field.code}: ${customer.measurements[field.key]} cm`);
+
+  const measureLine =
+    measureMode === 'at_atelier' || filledMeasures.length === 0
+      ? 'Pengukuran: Ukur langsung di rumah jahit'
+      : `Ukuran Awal: ${filledMeasures.join(', ')}`;
+
+  const lines = [
+    `Halo ${ATELIER_INFO.tagline} (${ATELIER_INFO.name}),`,
+    'Saya ingin konfirmasi pesanan jahitan yang baru saya kirim lewat website:',
+    '',
+    `No. Nota: *${order.receiptNo}*`,
+    `Nama: ${customer.name}`,
+    `No. WA: ${customer.phone}`,
+    customer.address ? `Alamat: ${customer.address}` : null,
+    `Jenis Pakaian: ${order.garmentType}`,
+    showcaseTitle ? `Referensi Karya: ${showcaseTitle}` : null,
+    `Target Selesai: ${formatDateShort(order.deadlineDate)}`,
+    `Estimasi Biaya: ${formatRupiah(order.totalPrice)}`,
+    measureLine,
+    order.notes ? `Catatan Model/Kain: ${order.notes}` : null,
+    '',
+    'Mohon konfirmasi jadwal ukur atau antrean jahitnya ya. Terima kasih.',
+  ].filter(Boolean);
+
+  return `https://wa.me/${atelierWa}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
